@@ -13,6 +13,7 @@
 winget install --accept-source-agreements Microsoft.WindowsTerminal
 winget install --accept-package-agreements --accept-source-agreements Google.Chrome
 winget install --accept-source-agreements --id Git.Git -e
+winget install --exact --id Microsoft.AzureCLI
 winget install -e --id Obsidian.Obsidian
 # winget install -e --id Python.Python.3 -v 3.10.1150.0
 # winget install -e --id Python.Python.3.11
