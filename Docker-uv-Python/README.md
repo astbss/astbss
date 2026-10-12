@@ -21,6 +21,14 @@
 - pip install ruff
 - uv tool install ruff@latest
 
+# Using uv, you can create a virtual environment with:
+```bash
+uv venv --python=3.12 .venv
+source .venv/bin/activate
+# NOTE: Be sure to use 'uv pip install' rather than just 'pip install' to install packages in this virtual environment
+```
+
+
 # Create Shared venv in preferred location
 ```
 # Create the shared venv in your preferred location
