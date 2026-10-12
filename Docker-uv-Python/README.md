@@ -23,14 +23,14 @@
 
 # Using uv, you can create a virtual environment with:
 ```bash
-uv venv --python=3.12 .venv
+uv venv --python=3.13 .venv
 source .venv/bin/activate
 # NOTE: Be sure to use 'uv pip install' rather than just 'pip install' to install packages in this virtual environment
 ```
 
 
 # Create Shared venv in preferred location
-```
+```bash
 # Create the shared venv in your preferred location
 uv venv /home/are/.venvuv3.13 --python 3.13.5
 source /home/are/.venvuv3.13/bin/activate
