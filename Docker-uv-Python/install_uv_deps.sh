@@ -25,14 +25,14 @@ uv add requests-oauthlib cryptography
 # WEB FRAMEWORKS
 # ========================================
 echo "Installing web frameworks..."
-uv add "Flask>=2.0,<3.0"
+uv add "Flask>=3.1.3"  # >=3.1.3 for PYSEC-2026-2151
 uv add Flask-WTF Flask-Session Flask-Cors Flask-Limiter
 uv add Flask-Bcrypt Flask-Mail Flask-RESTful flask_httpauth
 uv add email_validator
 uv add pyOpenSSL talisman flask-seasurf
 
 uv add fastapi fastapi_mail uvicorn
-uv add fastapi-cache2
+uv add fastapi-cache2 cron-descriptor
 uv add "connexion[swagger-ui]"
 
 # ========================================
@@ -59,6 +59,7 @@ echo "Installing database drivers..."
 uv add SQLAlchemy PyMySQL
 uv add "psycopg[binary]"
 uv add pymssql pyodbc
+uv add mssql-python
 uv add asyncmy
 
 # ========================================
@@ -82,6 +83,7 @@ uv add pyreadline3
 # ========================================
 echo "Installing data processing libraries..."
 uv add ujson PyYAML
+uv add lxml
 uv add pandas tables
 uv add openpyxl xlsxwriter
 uv add fastparquet

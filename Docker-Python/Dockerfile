@@ -71,11 +71,14 @@ ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 
 # copy only the dependencies installation from the 1st stage image
+# libltdl7 + krb5 (below) are the runtime libs mssql-python's bundled ODBC driver loads;
+# without them connect() fails with "Failed to load the driver".
 COPY --from=builder /root/.local /root/.local
 
 RUN apt-get update \
     && apt-get --no-install-recommends --no-install-suggests --yes --quiet install \
     git nano wget vim zip unzip libpq-dev build-essential  \
+    libltdl7 libkrb5-3 libgssapi-krb5-2 \
     && apt-get clean && apt-get --yes --quiet autoremove --purge \
     && ln /root/.local/bin/gunicorn /usr/local/bin/gunicorn \
     && rm -rf  /var/lib/apt/lists/* /tmp/* /var/tmp/* \

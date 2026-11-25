@@ -45,6 +45,7 @@ pip install email_validator
 pip install pyOpenSSL talisman flask-seasurf
 
 pip install fastapi fastapi_mail uvicorn
+pip install fastapi-cache2 cron-descriptor
 pip install connexion[swagger-ui]
 
 # ========================================
@@ -70,6 +71,7 @@ echo "Installing database drivers..."
 pip install SQLAlchemy PyMySQL
 pip install "psycopg[binary]"  # PostgreSQL
 pip install pymssql pyodbc     # SQL Server
+pip install mssql-python       # SQL Server, Microsoft driver (TDS 8.0 Encrypt=Strict + SNI, CW PSA CDA); needs libltdl7 libkrb5-3 libgssapi-krb5-2
 pip install asyncmy           # Async MySQL
 
 # ========================================
@@ -93,6 +95,7 @@ pip install pyreadline3  # Fixes backspace in Python shell
 # ========================================
 echo "Installing data processing libraries..."
 pip install ujson PyYAML     # JSON/YAML handling
+pip install lxml             # XML/HTML parsing
 pip install pandas tables    # Data analysis
 pip install openpyxl xlsxwriter  # Excel files
 pip install fastparquet      # Parquet files (not pyarrow)

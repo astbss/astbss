@@ -19,6 +19,8 @@
 # docker push astbss/python-uv:latest
 
 # 3.13uv: digest: sha256:c75533669d56167cbf2c22ef29ed8a88c02c58b92d752bbd06b5b1ce27b9103f size: 2419
+# 3.13uv-2:  digest: sha256:d7f447b0deb28b1a3f0bfd073ccdf3c154e2e778b92ec6f93e0e570241579164 (mssql-python added)
+# 3.13.18uv: all packages upgraded (uv lock --upgrade) + pip-audit clean, Flask 3; build with --pull
 
 FROM python:3.13-slim
 
@@ -32,6 +34,7 @@ RUN apt-get update \
     && apt-get --no-install-recommends --no-install-suggests --yes --quiet install \
     git nano unzip \
     libpq-dev libssl-dev libkrb5-dev libgssapi-krb5-2 gss-ntlmssp \
+    libltdl7 libkrb5-3 \
     gcc python3-dev libpq-dev libssl-dev libkrb5-dev freetds-dev gss-ntlmssp g++ unixodbc-dev \
     && apt-get clean && apt-get --yes --quiet autoremove --purge \
     && rm -rf  /var/lib/apt/lists/* /tmp/* /var/tmp/* \
