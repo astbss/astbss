@@ -21,6 +21,9 @@
 # 3.13uv: digest: sha256:c75533669d56167cbf2c22ef29ed8a88c02c58b92d752bbd06b5b1ce27b9103f size: 2419
 # 3.13uv-2:  digest: sha256:d7f447b0deb28b1a3f0bfd073ccdf3c154e2e778b92ec6f93e0e570241579164 (mssql-python added)
 # 3.13.18uv: all packages upgraded (uv lock --upgrade) + pip-audit clean, Flask 3; build with --pull
+# 3.13.18uv-2: = 3.13.18uv minus `tables` (CVE-2026-134019, pickle RCE on .h5 read, no fix; unused)
+#   docker build --pull -f Dockerfile -t astbss/python:3.13.18uv-2 .
+#   docker push astbss/python:3.13.18uv-2
 
 FROM python:3.13-slim
 

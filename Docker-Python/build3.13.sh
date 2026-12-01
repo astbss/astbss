@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e  # fail fast: never write a half-installed requirements.txt
 
 # wget -O .gitignore https://raw.githubusercontent.com/astbss/astbss/master/Python.gitignore
 # wget -O .gitattributes https://raw.githubusercontent.com/astbss/astbss/master/Python.gitattributes
@@ -16,6 +17,17 @@
 # pip install --upgrade pip
 # python3 -V
 
+
+# ========================================
+# HOW TO REFRESH requirements.txt
+# ========================================
+# Package list mirrors ../Docker-uv-Python/pyproject.toml (the image we actually ship).
+# Add a package there with `uv add` AND here, then rebuild requirements.txt in a clean venv:
+#   cd /ops/astbss/Docker-Python
+#   rm -rf .venv && python3.13 -m venv .venv && source .venv/bin/activate
+#   python -m pip install --upgrade pip
+#   bash build3.13.sh      # installs latest, writes requirements.txt, runs pip-audit
+#   deactivate
 
 # ========================================
 # VIRTUAL ENVIRONMENT SETUP (commented)
@@ -38,13 +50,13 @@ pip install requests-oauthlib cryptography
 # WEB FRAMEWORKS
 # ========================================
 echo "Installing web frameworks..."
-pip install Flask==2.*
+pip install "Flask>=3.1.3"  # 3.x: pip-audit clean (matches Docker-uv-Python)
 pip install Flask-WTF Flask-Session Flask-Cors Flask-Limiter
 pip install Flask-Bcrypt Flask-Mail Flask-RESTful flask_httpauth
 pip install email_validator
 pip install pyOpenSSL talisman flask-seasurf
 
-pip install fastapi fastapi_mail uvicorn
+pip install fastapi fastapi_mail "uvicorn[standard]"
 pip install fastapi-cache2 cron-descriptor
 pip install connexion[swagger-ui]
 
@@ -63,6 +75,7 @@ echo "Installing development tools..."
 pip install requests pylint pytest pytest-cov autopep8 flake8
 pip install pytest-describe pytest-env pytest-mock mock black
 pip install var-dump
+pip install ruff             # Linter/formatter (in Docker-uv-Python)
 
 # ========================================
 # DATABASE DRIVERS
@@ -96,7 +109,7 @@ pip install pyreadline3  # Fixes backspace in Python shell
 echo "Installing data processing libraries..."
 pip install ujson PyYAML     # JSON/YAML handling
 pip install lxml             # XML/HTML parsing
-pip install pandas tables    # Data analysis
+pip install pandas           # Data analysis (tables dropped: CVE-2026-134019, unused)
 pip install openpyxl xlsxwriter  # Excel files
 pip install fastparquet      # Parquet files (not pyarrow)
 
@@ -187,6 +200,17 @@ pip install msgraph-sdk
 # pip install gnureadline  # Use pyreadline3
 
 echo "Installation complete!"
+
+# ========================================
+# REFRESH requirements.txt + SECURITY AUDIT
+# ========================================
+echo "Writing requirements.txt..."
+pip freeze --exclude pip-audit >requirements.txt
+
+echo "Auditing requirements.txt for known vulnerabilities..."
+pip install pip-audit
+pip-audit -r requirements.txt
+pip uninstall -y pip-audit
 
 # ========================================
 # REQUIREMENTS MANAGEMENT (commented)

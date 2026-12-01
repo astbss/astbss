@@ -1,0 +1,4 @@
+# Python virtual environments (see Docker-Python/build3.13.sh)
+.venv/
+.venv*/
+__pycache__/
