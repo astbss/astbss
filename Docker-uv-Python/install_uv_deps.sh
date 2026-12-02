@@ -103,7 +103,7 @@ uv add httptools
 echo "Installing Azure services..."
 uv add azure-identity azure-mgmt-compute azure-mgmt-network
 uv add azure-mgmt-storage azure-mgmt-authorization
-uv add azure-mgmt-resource msrestazure
+uv add azure-mgmt-resource azure-mgmt-resource-deployments msrestazure
 
 uv add azure-keyvault-secrets azure-keyvault-keys
 uv add azure-keyvault-certificates azure-mgmt-keyvault

@@ -129,7 +129,7 @@ echo "Installing Azure services..."
 # Core Azure
 pip install azure-identity azure-mgmt-compute azure-mgmt-network
 pip install azure-mgmt-storage azure-mgmt-authorization
-pip install azure-mgmt-resource msrestazure
+pip install azure-mgmt-resource azure-mgmt-resource-deployments msrestazure
 
 # Key Vault
 pip install azure-keyvault-secrets azure-keyvault-keys

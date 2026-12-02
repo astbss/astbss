@@ -619,6 +619,20 @@ wheels = [
 ]
 
 [[package]]
+name = "azure-mgmt-resource-deployments"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-mgmt-core" },
+    { name = "isodate" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/13/30/41e32005d2203b1a41156edea83a4a7898cb94f1e9e95a30baa2eb910f01/azure_mgmt_resource_deployments-2.0.0.tar.gz", hash = "sha256:f039d1490818d337280f63a915bba54076b2b6569b83f3923cd5c5e2f3fc4387", size = 106888, upload-time = "2026-09-10T03:40:31.902Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/76/05/30b25e16b9e400fd319e3ac88821308eb8fec97e643d036566cbfbd483e9/azure_mgmt_resource_deployments-2.0.0-py3-none-any.whl", hash = "sha256:2fb35ae81649fd391994898cd7b434ad10ab3db2f2c08005a2dc0ee3bed00a27", size = 108384, upload-time = "2026-09-10T03:40:33.201Z" },
+]
+
+[[package]]
 name = "azure-mgmt-storage"
 version = "25.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4886,6 +4900,7 @@ dependencies = [
     { name = "azure-mgmt-privatedns" },
     { name = "azure-mgmt-rdbms" },
     { name = "azure-mgmt-resource" },
+    { name = "azure-mgmt-resource-deployments" },
     { name = "azure-mgmt-storage" },
     { name = "azure-mgmt-web" },
     { name = "azure-storage-blob" },
@@ -5016,6 +5031,7 @@ requires-dist = [
     { name = "azure-mgmt-privatedns", specifier = ">=1.2.0" },
     { name = "azure-mgmt-rdbms", specifier = ">=10.1.0" },
     { name = "azure-mgmt-resource", specifier = ">=24.0.0" },
+    { name = "azure-mgmt-resource-deployments", specifier = ">=1.0.0" },
     { name = "azure-mgmt-storage", specifier = ">=23.0.1" },
     { name = "azure-mgmt-web", specifier = ">=9.0.0" },
     { name = "azure-storage-blob", specifier = ">=12.25.1" },
