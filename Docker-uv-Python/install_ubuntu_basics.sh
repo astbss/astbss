@@ -1,7 +1,7 @@
 #!/bin/bash
 # filename: install_ubuntu_basics.sh
 
-# wget -O install_ubuntu_basics.sh https://raw.githubusercontent.com/astbss/astbss/refs/heads/master/install_ubuntu_basics.sh
+# wget -O install_ubuntu_basics.sh https://raw.githubusercontent.com/astbss/astbss/refs/heads/master/Docker-uv-Python/install_ubuntu_basics.sh
 
 # Ubuntu 26.04 package installation script for development environment
 
