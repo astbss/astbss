@@ -3,7 +3,7 @@
 
 # wget -O install_ubuntu_basics.sh https://raw.githubusercontent.com/astbss/astbss/refs/heads/master/install_ubuntu_basics.sh
 
-# Ubuntu 24.04 package installation script for development environment
+# Ubuntu 26.04 package installation script for development environment
 
 echo "Starting Ubuntu package installation..."
 
@@ -36,7 +36,7 @@ sudo apt install -y sshfs                     # Mount remote directories via SSH
 
 # Database clients
 echo "Installing database clients..."
-sudo apt install -y postgresql-client-16      # PostgreSQL client tools
+sudo apt install -y postgresql-client         # PostgreSQL client tools
 sudo apt install -y sqlite3                   # SQLite command-line interface
 
 # Container and virtualization
